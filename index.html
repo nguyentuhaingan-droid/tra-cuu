@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Tra CIH</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' data:;connect-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tra CIH"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#10151b" media="(prefers-color-scheme:dark)">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--card:#f3f6fa;--ink:#14181d;--mu:#56616d;--ok:#07592c;--okbg:#dcf3e4;--wa:#7a4300;--wabg:#fff0d6;--pri:#0b5cab;--on:#fff;--bd:#ccd5de;--mk:#ffe27a}
+@media(prefers-color-scheme:dark){:root{--bg:#10151b;--card:#1a212a;--ink:#eaeef2;--mu:#9fabb7;--ok:#7fe3a8;--okbg:#12331f;--wa:#ffc46b;--wabg:#38290f;--pri:#7ab6ff;--on:#0c1218;--bd:#33404d;--mk:#6b5200}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+input,select,button{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--bd);border-radius:12px;min-height:44px;cursor:pointer;padding:6px 14px}
+:focus-visible{outline:3px solid var(--pri);outline-offset:1px}
+.w0{max-width:760px;margin:auto;padding:0 12px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 0 8px;border-bottom:1px solid var(--bd)}
+.sb{position:relative}
+#q{width:100%;height:50px;font-size:19px;padding:0 52px 0 13px;border:2px solid var(--pri);border-radius:12px;background:var(--bg);-webkit-appearance:none;appearance:none}
+#q::-webkit-search-cancel-button{display:none}
+#x{position:absolute;right:3px;top:3px;width:44px;height:44px;border:0;background:none;font-size:20px;color:var(--mu);padding:0}
+.loc{display:flex;gap:6px;margin-top:8px}
+.loc button{flex:1;padding:4px 6px;font-size:15px;border-radius:22px;white-space:nowrap}
+.loc button[aria-pressed=true]{background:var(--pri);color:var(--on);border-color:var(--pri);font-weight:600}
+#bo{width:100%;height:44px;margin-top:8px;border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:0 10px}
+#info{font-size:14px;color:var(--mu);padding-top:7px}
+main.w0{padding-top:12px;padding-bottom:calc(50vh + env(safe-area-inset-bottom))}
+.hint{color:var(--mu);margin:0 0 10px}.ex{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+h2{font-size:17px;margin:18px 0 6px}
+.ds{list-style:none;margin:0;padding:0;border-top:1px solid var(--bd)}.ds li{border-bottom:1px solid var(--bd)}
+.ds button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;border:0;border-radius:0;background:none;padding:9px 2px}
+.ds span:first-child{flex:1}.ds span:last-child{color:var(--mu);font-size:14px;white-space:nowrap}
+.c{background:var(--card);border-radius:14px;padding:12px 13px;margin:0 0 11px;overflow-wrap:anywhere}
+.tim .c:first-child{outline:2px solid var(--pri)}
+.m{font-size:13px;color:var(--mu);margin-bottom:4px}.n{display:inline-block;border:1px solid var(--bd);border-radius:6px;padding:0 6px;margin-right:6px;font-weight:600;color:var(--ink)}
+.q{font-weight:600}
+.a{background:var(--okbg);color:var(--ok);border-radius:10px;padding:9px 11px;margin:8px 0 6px;font-weight:700;font-size:18px}
+.a.l{font-size:16.5px;font-weight:600}.a p{margin:0}.a p+p{margin-top:5px}
+.k{display:inline-block;min-width:1.3em}
+.w{background:var(--wabg);color:var(--wa);border-radius:8px;padding:7px 10px;font-size:14.5px;margin:6px 0}
+.w b{display:block}
+.s,.o{font-size:14px;color:var(--mu);margin:4px 0 0}.o summary{cursor:pointer;padding:9px 0}.o ul{list-style:none;margin:0 0 4px;padding:0}.o li{padding:3px 0}
+.c img{display:block;max-width:110px;margin:8px 0;background:#fff;padding:4px;border-radius:6px}
+mark{background:var(--mk);color:inherit;border-radius:3px}
+.them{width:100%}
+footer{margin-top:28px;font-size:14px;color:var(--mu)}footer button{margin-top:10px;color:var(--mu)}
+#khoa{max-width:420px;margin:auto;padding:calc(12vh + env(safe-area-inset-top)) 18px 40px}
+#khoa img{width:84px;height:84px;border-radius:19px;display:block}
+#khoa h1{font-size:25px;margin:16px 0 4px}#khoa p{color:var(--mu);margin:0 0 16px}
+#khoa label{display:block;font-weight:600;margin-bottom:6px}
+#mk{width:100%;height:50px;font-size:18px;padding:0 13px;border:2px solid var(--pri);border-radius:12px;background:var(--bg)}
+#mo{margin-top:12px;width:100%;height:50px;background:var(--pri);color:var(--on);border-color:var(--pri);font-weight:700}#mo:disabled{opacity:.6}
+#loi{color:var(--wa);background:var(--wabg);border-radius:10px;padding:10px 12px;margin-top:12px}
+</style></head><body>
+<form id="khoa" hidden><img src="icon-180.png" alt=""><h1>Tra CIH</h1><p>App cần link cài đặt để mở. Dán link vào ô dưới, chỉ làm một lần.</p>
+<label for="mk">Link cài đặt</label><input id="mk" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+<button id="mo" type="submit">Mở</button><div id="loi" role="alert" hidden></div></form>
+<div id="app" hidden>
+<header><div class="w0"><div class="sb"><input id="q" type="search" placeholder="Gõ vài từ cần hỏi" aria-label="Nội dung cần hỏi" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="x" type="button" aria-label="Xóa chữ đã gõ" hidden>✕</button></div>
+<div class="loc" id="loc" role="group" aria-label="Loại kết quả"><button type="button" data-l="" aria-pressed="true">Tất cả</button><button type="button" data-l="k" aria-pressed="false">Kiến thức</button><button type="button" data-l="t" aria-pressed="false">Trắc nghiệm</button></div>
+<select id="bo" aria-label="Chọn chủ đề hoặc bộ câu hỏi"></select>
+<div id="info" aria-live="polite"></div></div></header>
+<main class="w0"><div id="r"></div><footer><div id="off"></div></footer></main></div>
+<script>
+// Bo tim kiem chung cho ca hai bo (khong dung DOM, chay duoc ca trong Node de thu)
+function taoMay(DATA){
+const L='ABCDEFGH';
+const TM={'à':'òa','á':'óa','ả':'ỏa','ã':'õa','ạ':'ọa'},TE={'è':'òe','é':'óe','ẻ':'ỏe','ẽ':'õe','ẹ':'ọe'},TY={'ỳ':'ùy','ý':'úy','ỷ':'ủy','ỹ':'ũy','ỵ':'ụy'};
+const low=s=>s.normalize('NFC').toLowerCase().replace(/o([àáảãạ])(?!\p{L})/gu,(m,c)=>TM[c]).replace(/o([èéẻẽẹ])(?!\p{L})/gu,(m,c)=>TE[c]).replace(/u([ỳýỷỹỵ])(?!\p{L})/gu,(m,c)=>TY[c]);
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[₀-₉]/g,c=>String.fromCharCode(c.charCodeAt(0)-8272)).replace(/⁺/g,'');
+const SYN=[
+['cpr','hstp','hoi sinh tim phoi','hoi suc tim phoi','ep tim thoi ngat'],
+['ep tim','xoa bop tim','nhoi tim','an tim','ep nguc'],
+['adrenalin','adrenaline','epinephrine','epinephrin','adre'],
+['ngung tim','ngung tuan hoan','ngung tim ngung tho'],
+['soc dien','khu rung','pha rung','danh soc','defibrillator'],
+['aed','may soc dien tu dong','may khu rung tu dong'],
+['thong khi','thoi ngat','bop bong','ho hap nhan tao'],
+['nguoi benh','benh nhan','nb','bn'],
+['nhan vien y te','nvyt','can bo y te'],
+['su co y khoa','scyk','sai sot y khoa','tai bien y khoa'],
+['an toan nguoi benh','atnb','an toan benh nhan'],
+['quan ly chat luong','qlcl'],
+['nhiem khuan benh vien','nkbv','nhiem trung benh vien'],
+['kiem soat nhiem khuan','ksnk','chong nhiem khuan'],
+['rua tay','ve sinh tay','vst'],['sat khuan tay','rua tay nhanh','rua tay bang con','khu khuan tay','sat khuan tay nhanh'],['bupivacaine','bupivacain','marcain'],['ropivacaine','ropivacain'],['phuong tien phong ho','do bao ho','do phong ho','ppe'],['di muon','di tre','den muon','den tre'],
+['te nga','truot nga','bi nga','nga'],
+['ngo doc thuoc te','last','ngo doc lidocain','ngo doc lidocaine'],
+['lidocaine','lidocain','xylocaine'],
+['lipid','nhu tuong lipid','intralipid','nhu dich beo'],
+['phan ve','soc phan ve','anaphylaxis','di ung nang'],
+['nhu nhi','tre duoi 1 tuoi','infant','em be','be so sinh'],['may day','me day','noi man'],['paco2','pco2'],['tai su dung','dung lai'],
+['di vat duong tho','di vat','hoc di vat','mac nghen','bi nghen','tac nghen','bi sac','sac sua','heimlich','hoc xuong'],
+['truong nhom','doi truong','team leader','leader'],
+['e mail','email','thu dien tu','mail'],
+['thuoc nguy co cao','high alert','thuoc nguy co gay hai cao','thuoc co nguy co gay hai cao','thuoc canh bao cao'],
+['chat thai','rac','rac thai'],
+['huyet ap','ha tam thu'],['tinh mach','tm','iv'],['tiem bap','tb','im'],
+['duong day nong','hotline'],['dien thoai','phone','sdt','goi so'],
+['atropin','atropine'],['dopamin','dopamine'],['amiodaron','amiodarone','cordarone'],
+['suyt xay ra','near miss','nguy co gay ra su co','gan nhu sai sot'],
+['nhan dang','nhan dien','dinh danh','xac dinh nguoi benh'],
+['phau thuat','phong mo','ca mo'],['khach hang','khach'],
+['danh thiep','name card','card visit','cac visit'],
+['xa phong','xa bong'],['thong tu','tt'],['bieu do xuong ca','ishikawa','fish bone','fishbone'],
+['chay no','hoa hoan','dam chay','bi chay','bao chay'],['trang phuc','dong phuc','quan ao','an mac'],
+['tran vien','bo tron','tron vien'],['bat coc'],['bao luc','hanh hung','danh nhau'],
+['theo doi','giam sat'],['lieu','lieu luong','lieu dung'],['bao lau','thoi gian','may phut','may gio'],
+['tay chan thuong','kim dam','vat sac nhon']
+,['dot quy','tai bien mach mau nao','tbmmn','stroke'],['tang huyet ap','cao huyet ap','tha'],['dien tam do','ecg','ekg','dien tim'],
+['cong huong tu','mri'],['cat lop vi tinh','ct scan','ct'],['dai thao duong','tieu duong','dtd'],['ho hap','tho'],['suc khoe','sk'],
+['ong thong mui da day','sonde da day','ong thong da day','dat sonde'],['dieu duong','dd'],['ung thu','k'],['truyen mau','che pham mau'],
+['phan ung co hai cua thuoc','phan ung co hai','adr'],['di lac','that lac','lac tre','mat tich'],['huyet khoi','cuc mau dong']
+].map((g,i)=>[...g].sort((a,b)=>b.length-a.length).map(p=>[' '+p+' ','zz'+i]));
+const STOP=new Set('la gi cua va cho cac nhung nao thi khi co duoc trong voi bao nhieu may the nhu mot o tai theo de bi ve ra vao hay hoac den tu phai can nen su dung nguoi'.split(' '));
+const norm=s=>fold(s).replace(/[<≤]/g,' duoi ').replace(/[>≥]/g,' tren ').replace(/(do|muc) (iii|ii|i)(?![a-z])/g,(m,a,b)=>a+' '+b.length).replace(/(\d),(\d)/g,'$1.$2').replace(/(\d)([a-z])/g,'$1 $2').replace(/[^a-z0-9.%]+/g,' ').replace(/(^|\D)\.|\.(?!\d)/g,'$1 ').replace(/\b0+(\d)/g,'$1').replace(/\s+/g,' ').trim();
+function toks(s){const n=' '+norm(s)+' ',ex=new Set(),by=new Map();
+ for(const g of SYN)for(const[p,id]of g)if(n.includes(p)){ex.add(id);for(const w of p.trim().split(' '))if(!by.has(w))by.set(w,id);break}
+ return{w:n.trim().split(' ').filter(Boolean),ex:[...ex],n,by}}
+const words=s=>low(s).match(/[\p{L}\p{N}]+/gu)||[];
+const mk=(o,q,k,a,r,t)=>{const Q=toks(q),K=toks(k),A=toks(a),f=new Map(),add=(x,w)=>{for(const i of new Set([...x.w,...x.ex]))f.set(i,Math.max(f.get(i)||0,w)+(f.has(i)?.25:0))};
+ add(toks(r),o.gop?1.2:.6);add(toks(t),.4);add(A,1.7);add(K,2.6);add(Q,3);
+ return Object.assign(o,{f,qn:Q.n+'| '+K.n,an:A.n,raw:new Set(words([q,k,a,r,t].join(' '))),len:Q.w.length})};
+const cards=[];
+DATA.K.forEach(c=>cards.push(mk({loai:'k',b:'k'+c.g,c},c.q,c.k||'',c.a.join(' '),(c.o||[]).join(' ')+' '+(c.w||''),DATA.G[c.g])));
+DATA.D.forEach(d=>{const ok=d.o.filter((o,i)=>d.a=='*'||d.a.includes(L[i])),no=d.o.filter(o=>!ok.includes(o)),gop=ok.length==1&&/^\s*(tất cả|cả\s|[a-d] (và|,))/i.test(ok[0]);
+ cards.push(mk({loai:'t',b:'t'+d.f,c:d,gop},d.q,'',ok.join(' '),no.join(' ')+' '+(d.x||''),DATA.T[d.f]))});
+const grp={};cards.forEach(c=>{if(c.loai=='t'){const k=c.b+norm(c.c.q);(grp[k]=grp[k]||[]).push(c)}});
+Object.values(grp).forEach(g=>{if(g.length>1)g.forEach(c=>c.dup=g.filter(e=>e!=c).map(e=>e.c.n))});
+const df=new Map();for(const c of cards)for(const i of c.f.keys())df.set(i,(df.get(i)||0)+1);
+const N=cards.length,idf=i=>Math.log(1+N/(1+(df.get(i)||0)));
+const vocab=[...df.keys()].filter(w=>!w.startsWith('zz'));
+const near=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]==b[i])i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)==y.slice(1)||x.slice(1)==y||x==y.slice(1)||(x[0]==y[1]&&x[1]==y[0]&&x.slice(2)==y.slice(2))};
+// go sai mot chu cai: doi sang tu gan nhat co trong tai lieu
+function sua(s){let ch=false;const o=norm(s).split(' ').map(w=>{if(w.length<4||/\d/.test(w)||df.has(w)||vocab.some(v=>v.startsWith(w)))return w;const c=vocab.filter(v=>near(w,v)).sort((a,b)=>df.get(b)-df.get(a));if(!c.length)return w;ch=true;return c[0]});return ch?o.join(' '):''}
+function tim0(s,pool){const Q=toks(s);if(!Q.w.length)return[];
+ const last=Q.w[Q.w.length-1],W=[...new Set(Q.w)];
+ // chu co dau phai khop dung dau (tru chu cuoi dang go do)
+ const dau=new Map(),rw=words(s);rw.forEach((r,i)=>{const w=fold(r);if(w!==r&&(i<rw.length-1||/\s$/.test(s)))dau.set(w,r)});
+ const core=Q.w.join(' ').replace(/ (nghia )?(la gi|la|gom nhung gi|gom gi)$/,'');
+ const pre=last.length>1&&!df.has(last)?vocab.filter(v=>v.startsWith(last)):[];
+ const out=[];
+ for(const c of pool){let sc=0,hit=0,tot=0,miss=1;
+  for(const w of W){const wt=STOP.has(w)?.25:/\d/.test(w)&&W.length>2?1.5:1,g=Q.by.get(w);let own=c.f.get(w)||0;
+   if(own&&dau.has(w)&&!c.raw.has(dau.get(w)))own*=.35;
+   let v=Math.max(own,g&&c.f.get(g)||0),id=idf(w);if(own&&v<1.5&&id>5)v=1.5;
+   if(!v&&w===last&&pre.length){const p=pre.find(x=>c.f.has(x));if(p){v=c.f.get(p)*.8;id=idf(p)}}
+   const cw=wt*(.3+Math.min(idf(w),6.5)/4);tot+=cw;if(!v&&df.has(w)&&id>5)miss*=.5;if(v){hit+=cw*Math.min(1,v/.6);sc+=v*Math.min(id,6.5)*wt*(id>5?1.35:1)}}
+  for(const e of Q.ex){const v=c.f.get(e)||0;const cw=.2+Math.min(idf(e),5)/10;tot+=cw;if(v){hit+=cw;sc+=v*Math.min(idf(e),5)*.8}}
+  if(!sc)continue;
+  for(let i=0;i<Q.w.length-1;i++){const b=' '+Q.w[i]+' '+Q.w[i+1]+' ';if(STOP.has(Q.w[i])&&STOP.has(Q.w[i+1]))continue;const g=Q.by.get(Q.w[i]);if(c.qn.includes(b)||g&&g===Q.by.get(Q.w[i+1])&&c.f.get(g)>=2.6)sc+=7;else if(c.an.includes(b))sc+=3}
+  if(Q.w.length>1&&c.qn.includes(' '+Q.w.join(' ')+' '))sc+=12;
+  if(core&&c.qn.startsWith(' '+core+' '))sc+=20;
+  if(c.qn.startsWith(' dung sai '))sc*=.85;
+  const cov=hit/tot;out.push([c,miss*sc*(.12+cov*cov)*(1-Math.min(c.len,40)*.006),cov])}
+ out.sort((a,b)=>b[1]-a[1]);const top=out.length?out[0][1]:0;return out.filter(o=>o[1]>top*.33).slice(0,60)}
+function tim(s,pool){pool=pool||cards;let R=tim0(s,pool),fx='';if(!R.length||R[0][2]<.95){const f=sua(s);if(f){const r=tim0(f,pool);if(r.length&&(!R.length||r[0][2]>R[0][2])){R=r;fx=f}}}
+ const T=toks(fx||s);return{R,fx,ws:new Set(T.w.filter(w=>T.by.has(w)||!STOP.has(w)&&(w.length>1||/\d/.test(w))))}}
+return{cards,tim,norm,L};
+}
+
+</script>
+<script>
+(()=>{
+const $=i=>document.getElementById(i);
+// ---- Nho khoa tren may (khoa khong xuat ra duoc, khong luu mat khau)
+const kho=(m,f)=>new Promise((ok,no)=>{const r=indexedDB.open('tra-cih',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('k',m),q=f(t.objectStore('k'));t.oncomplete=()=>{r.result.close();ok(q.result)};t.onerror=()=>no(t.error)}});
+const docKhoa=()=>kho('readonly',s=>s.get('khoa')).catch(()=>null),luuKhoa=k=>kho('readwrite',s=>s.put(k,'khoa')).catch(()=>{});
+// data.bin = "TCIH2" + iv (12) + noi dung AES-GCM. Chia khoa nam sau dau # cua link, trinh duyet khong gui phan nay len may chu.
+const lay=s=>{const m=String(s||'').match(/(?:^|#k=)([\w-]{43})$/);return m&&Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0))};
+const taoKhoa=r=>crypto.subtle.importKey('raw',r,'AES-GCM',false,['decrypt']);
+const giai=async(k,b)=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(5,17)},k,b.slice(17))));
+const loi=s=>{$('loi').textContent=s;$('loi').hidden=!s};
+async function bat(){
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ let g;try{const r=await fetch('data.bin');if(!r.ok)throw 0;g=await r.arrayBuffer()}
+ catch(e){$('khoa').hidden=false;loi('Chưa tải được dữ liệu. Hãy nối mạng rồi mở lại app.');$('mo').disabled=true;return}
+ const thu=async r=>{const k=await taoKhoa(r),d=await giai(k,g);await luuKhoa(k);if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});chay(d)};
+ const h=lay(location.hash);if(h)try{return await thu(h)}catch(e){}
+ const k=await docKhoa();if(k)try{return chay(await giai(k,g))}catch(e){}
+ $('khoa').hidden=false;
+ $('khoa').onsubmit=async e=>{e.preventDefault();loi('');const r=lay($('mk').value.trim());
+  try{if(!r)throw 0;await thu(r)}catch(e){loi('Link chưa đúng. Hãy sao chép lại toàn bộ link cài đặt rồi dán vào đây.')}}}
+// ---- Man hinh tra cuu
+function chay(DATA){
+ const M=taoMay(DATA),L=M.L,C=M.cards;let loai='',lim=20;const EX=['do sau ep tim','lieu adrenalin phan ve','chay goi so may','aidet','vang da kramer','thuoc can han'];
+ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+ const to=(e,s,ws)=>{if(!ws||!ws.size){e.append(s);return e}const re=/[\p{L}\p{N}₀-₉]+/gu;let m,o=0;while(m=re.exec(s)){const f=M.norm(m[0]);if(!f||!f.split(' ').some(x=>ws.has(x)))continue;e.append(s.slice(o,m.index),el('mark','',m[0]));o=m.index+m[0].length}e.append(s.slice(o));return e};
+ const y=(k,s,ws)=>{const p=document.createElement('p');if(k)p.append(el('span','k',k));return to(p,s,ws)};
+ function the(c,ws,mo){const d=c.c,e=el('article','c'),m=el('div','m');m.append(el('span','n',c.loai=='k'?'Kiến thức':'Trắc nghiệm'),c.loai=='k'?DATA.G[d.g]:`${d.f} · ${DATA.T[d.f]} · Câu ${d.n}`);e.append(m,to(el('div','q'),d.q,ws));
+  const canh=(b,s)=>{const w=el('div','w');if(b)w.append(el('b','',b+' '));w.append(s);e.append(w)};
+  if(c.loai=='k'){const a=el('div','a'+(d.l?' l':''));d.a.forEach(s=>a.append(y('',s,ws)));e.append(a);if(d.w)canh('',d.w);
+   if(d.o)khac('Ý khác trong câu (không chọn)',d.o.map(s=>['•',s]),false);e.append(el('div','s',d.s));return e}
+  if(c.dup)canh('',`Đề này giống hệt câu ${c.dup.join(', ')} cùng bộ. Nhìn các phương án để chọn đúng câu.`);
+  if(d.i){const i=el('img');i.src=d.i;i.alt='Hình trong đề câu '+d.n;e.append(i)}
+  const tat=d.a=='*',a=el('div','a'+(tat||d.a.length>1?' l':''));d.o.forEach((o,i)=>{if(tat||d.a.includes(L[i]))a.append(y(tat?'•':L[i]+'.',o,ws))});e.append(a);
+  if(d.w)canh('⚠ '+(d.s?`Có thể file gốc ghi nhầm. Hợp lý hơn: ${d.s}. ${d.o[L.indexOf(d.s)]}`:'Đáp án của file cần kiểm tra lại.'),d.w);
+  if(d.r)canh(`Đã sửa. File gốc ghi ${d.r}. ${d.o[L.indexOf(d.r)]}`,d.rw);
+  if(d.y)canh('Đề chưa chặt:',d.y);
+  if(!tat)khac('Các phương án khác',d.o.map((o,i)=>[L[i]+'.',o]).filter(x=>!d.a.includes(x[0][0])),mo||c.dup||d.w||d.r);
+  if(d.x)e.append(el('div','s','Ghi chú trong tài liệu: '+d.x));return e;
+  function khac(t,ds,open){const D=el('details','o'),u=el('ul');D.open=!!open;D.append(el('summary','',t));ds.forEach(([k,s])=>{const li=el('li');li.append(el('span','k',k));u.append(to(li,s,ws))});D.append(u);e.append(D)}}
+ // danh muc
+ const dem={};C.forEach(c=>dem[c.b]=(dem[c.b]||0)+1);const can=C.filter(c=>c.c.r||c.loai=='t'&&c.c.w),nk=DATA.K.length,nt=DATA.D.length;
+ const KB=DATA.G.map((t,i)=>['k'+i,t]),TB=Object.keys(DATA.T).sort().map(k=>['t'+k,k+'. '+DATA.T[k]]);
+ function dsBo(){const s=$('bo'),v=s.value;s.textContent='';const op=(p,k,t)=>{const o=el('option','',t);o.value=k;p.append(o)};
+  op(s,'',loai=='k'?`Mọi chủ đề (${nk} mục)`:loai=='t'?`Cả 39 bộ (${nt} câu)`.replace('39',TB.length):`Mọi chủ đề (${C.length} mục)`);
+  const nh=(t,ds)=>{const g=el('optgroup');g.label=t;ds.forEach(([k,x])=>op(g,k,`${x} (${dem[k]})`));s.append(g)};
+  if(loai!='t')nh('Kiến thức',KB);if(loai!='k'){nh('Trắc nghiệm',TB);op(s,'w',`⚠ Câu đã sửa / cần hỏi lại (${can.length})`)}
+  s.value=[...s.options].some(o=>o.value==v)?v:''}
+ function ve(giu){if(!giu)lim=20;const v=$('q').value.trim(),b=$('bo').value,R=$('r');$('x').hidden=!$('q').value;R.textContent='';R.className=v?'tim':'';
+  document.querySelectorAll('#loc button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l==loai));
+  if(!v&&!b){$('info').textContent='Tìm được cả khi gõ không dấu';R.append(el('p','hint','Gõ vài từ chính, không cần cả câu. Thử:'));const x=el('div','ex');EX.forEach(t=>{const n=el('button','',t);n.onclick=()=>{$('q').value=t;ve();scrollTo(0,0)};x.append(n)});R.append(x);
+   const muc=(t,ds,dv)=>{R.append(el('h2','',t));const u=el('ul','ds');ds.forEach(([k,s,n])=>{const li=el('li'),bt=el('button');bt.append(el('span','',s),el('span','',(n||dem[k])+' '+dv));bt.onclick=()=>{$('bo').value=k;ve();scrollTo(0,0)};li.append(bt);u.append(li)});R.append(u)};
+   if(loai!='t')muc(`Kiến thức (${nk} mục)`,KB,'mục');if(loai!='k')muc(`Trắc nghiệm (${nt} câu)`,[...TB,['w','⚠ Câu đã sửa / cần hỏi lại',can.length]],'câu');return}
+  const pool=b=='w'?can:C.filter(c=>(!b||c.b==b)&&(!loai||c.loai==loai));let ds,ws=null,msg;const m=M.norm(v).match(/^cau (\d{1,2})$/),m2=v.match(/^(\d{1,2})\.(\d{1,2})$/);
+  if(!v){ds=pool;msg=`${ds.length} ${b[0]=='k'?'mục':'câu'}`}
+  else if(m&&b[0]=='t'){ds=pool.filter(c=>c.c.n==+m[1]);msg=ds.length?`Câu ${m[1]} của bộ này`:`Bộ này không có câu ${m[1]}`}
+  else{const k=M.tim(v,pool);ds=k.R.map(x=>x[0]);ws=k.ws;const a=ds.filter(c=>c.loai=='k').length;
+   msg=!ds.length?'Không thấy. Thử từ khác, gõ ít từ hơn'+(b||loai?', hoặc chọn lại “Tất cả”':''):(k.fx?`Đã tìm theo “${k.fx}”. `:'')+(k.R[0][2]<.5?'Chưa khớp hẳn, đây là các mục gần nhất':!loai&&!b?`${a} kiến thức, ${ds.length-a} trắc nghiệm. Đúng nhất ở trên cùng`:`${ds.length} kết quả. Đúng nhất ở trên cùng`);
+   if(m2){const j=C.find(c=>c.loai=='t'&&+c.c.f==+m2[1]&&c.c.n==+m2[2]);if(j){ds=[j,...ds.filter(c=>c!=j)];msg=`Bộ ${m2[1]}, câu ${m2[2]}`}}}
+  $('info').textContent=msg;ds.slice(0,lim).forEach((c,i)=>R.append(the(c,ws,!v||i==0)));
+  if(ds.length>lim){const n=el('button','them',`Hiện thêm (còn ${ds.length-lim})`);n.onclick=()=>{lim+=20;ve(1)};R.append(n)}}
+ let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{ve();scrollTo(0,0)},60)};$('q').onkeydown=e=>{if(e.key=='Enter'){clearTimeout(tm);ve();$('q').blur()}};$('q').onfocus=()=>$('q').select();
+ $('x').onclick=()=>{$('q').value='';ve();$('q').focus()};
+ $('loc').onclick=e=>{const b=e.target.closest('button');if(!b)return;loai=b.dataset.l;dsBo();ve();scrollTo(0,0)};$('bo').onchange=()=>{ve();scrollTo(0,0)};
+ $('khoa').hidden=true;$('app').hidden=false;dsBo();ve();sanSang()}
+async function sanSang(){const o=$('off');o.textContent='Đang lưu để dùng khi mất mạng…';
+ try{await navigator.serviceWorker.ready;for(let i=0;i<20;i++){if(await caches.match('data.bin')){o.textContent='✓ Đã lưu trên máy, dùng được khi mất mạng';return}await new Promise(r=>setTimeout(r,500))}}catch(e){}
+ o.textContent='Chưa lưu được để dùng khi mất mạng. Hãy nối mạng và mở lại app.'}
+bat()})();
+
+</script></body></html>
