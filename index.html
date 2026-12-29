@@ -169,8 +169,8 @@ const B=taoMay({G:DATA.V.G,K:DATA.V.K,T:{},D:[]},[['ho so benh an','hsba','benh 
 B.cards.forEach(c=>{c.loai='v';c.b='v'+c.c.g});
 const SO=[...new Set(DATA.V.K.map(k=>k.v).filter(Boolean))].map(v=>[v,...v.split('/')]);
 // "dieu 52 tt 32", "tt 13", "dieu 5 thong tu 24/2020": tra thang theo so
-function theoSo(n){const m=n.match(/\bdieu (\d+)\b/),r=n.replace(/\bdieu \d+\b/,' '),vb=SO.filter(([v,a,y])=>new RegExp('\\b'+a+' '+y+'\\b').test(r)||new RegExp('\\b(tt|thong tu|qd|quyet dinh)( so)? '+a+'\\b(?! (19|20)\\d\\d)').test(r)).map(x=>x[0]);
- if(!m&&!vb.length)return null;const du=r.replace(/\b(tt|thong tu|qd|quyet dinh|so|byt|cua|trong|khoan|nam)\b|\b\d+\b/g,' ').trim();
+function theoSo(n){const m=n.match(/\bdieu (\d+)\b/),r=n.replace(/\bdieu \d+\b/,' '),vb=SO.filter(([v,a,y])=>new RegExp('\\b'+a+' '+y+'\\b').test(r)||new RegExp('\\b(tt|thong tu|qd|quyet dinh)( so)? '+a+'\\b(?! (19|20)\\d\\d)').test(r)||v=='15/2023'&&/\bluat( kham benh chua benh| kcb)?\b/.test(r)).map(x=>x[0]);
+ if(!m&&!vb.length)return null;const du=r.replace(/\b(kham benh chua benh|kcb|luat|qh|tt|thong tu|qd|quyet dinh|so|byt|cua|trong|khoan|nam)\b|\b\d+\b/g,' ').trim();
  if(du)return null;return c=>(!m||c.c.d==+m[1])&&(!vb.length||vb.includes(c.c.v))}
 function tim(s,pool){pool=pool||[...A.cards,...B.cards];const pa=pool.filter(c=>c.loai!='v'),pb=pool.filter(c=>c.loai=='v'),n=norm(s);
  const f=pb.length&&theoSo(n),ds=f?pb.filter(f):[];
