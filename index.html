@@ -23,7 +23,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + 
 #q::-webkit-search-cancel-button{display:none}
 #x{position:absolute;right:3px;top:3px;width:44px;height:44px;border:0;background:none;font-size:20px;color:var(--mu);padding:0}
 .loc{display:flex;gap:6px;margin-top:8px}
-.loc button{flex:1;padding:4px 6px;font-size:15px;border-radius:22px;white-space:nowrap}
+.loc button{flex:1 1 auto;padding:4px 5px;font-size:14px;border-radius:22px;white-space:nowrap}
 .loc button[aria-pressed=true]{background:var(--pri);color:var(--on);border-color:var(--pri);font-weight:600}
 #bo{width:100%;height:44px;margin-top:8px;border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:0 10px}
 #info{font-size:14px;color:var(--mu);padding-top:7px}
@@ -34,11 +34,12 @@ h2{font-size:17px;margin:18px 0 6px}
 .ds button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;border:0;border-radius:0;background:none;padding:9px 2px}
 .ds span:first-child{flex:1}.ds span:last-child{color:var(--mu);font-size:14px;white-space:nowrap}
 .c{background:var(--card);border-radius:14px;padding:12px 13px;margin:0 0 11px;overflow-wrap:anywhere}
-.tim .c:first-child{outline:2px solid var(--pri)}
+.tim .c:first-child,.tim .vbn:first-child+.c{outline:2px solid var(--pri)}
 .m{font-size:13px;color:var(--mu);margin-bottom:4px}.n{display:inline-block;border:1px solid var(--bd);border-radius:6px;padding:0 6px;margin-right:6px;font-weight:600;color:var(--ink)}
 .q{font-weight:600}
 .a{background:var(--okbg);color:var(--ok);border-radius:10px;padding:9px 11px;margin:8px 0 6px;font-weight:700;font-size:18px}
 .a.l{font-size:16.5px;font-weight:600}.a p{margin:0}.a p+p{margin-top:5px}
+.a.vb{background:none;color:var(--ink);border:1px solid var(--bd);font-size:16px;font-weight:400}.vbn{margin-bottom:11px}
 .k{display:inline-block;min-width:1.3em}
 .w{background:var(--wabg);color:var(--wa);border-radius:8px;padding:7px 10px;font-size:14.5px;margin:6px 0}
 .w b{display:block}
@@ -60,13 +61,13 @@ footer{margin-top:28px;font-size:14px;color:var(--mu)}footer button{margin-top:1
 <button id="mo" type="submit">Mở</button><div id="loi" role="alert" hidden></div></form>
 <div id="app" hidden>
 <header><div class="w0"><div class="sb"><input id="q" type="search" placeholder="Gõ vài từ cần hỏi" aria-label="Nội dung cần hỏi" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="x" type="button" aria-label="Xóa chữ đã gõ" hidden>✕</button></div>
-<div class="loc" id="loc" role="group" aria-label="Loại kết quả"><button type="button" data-l="" aria-pressed="true">Tất cả</button><button type="button" data-l="k" aria-pressed="false">Kiến thức</button><button type="button" data-l="t" aria-pressed="false">Trắc nghiệm</button></div>
+<div class="loc" id="loc" role="group" aria-label="Loại kết quả"><button type="button" data-l="" aria-pressed="true">Tất cả</button><button type="button" data-l="k" aria-pressed="false">Kiến thức</button><button type="button" data-l="t" aria-pressed="false">Trắc nghiệm</button><button type="button" data-l="v" aria-pressed="false">Văn bản</button></div>
 <select id="bo" aria-label="Chọn chủ đề hoặc bộ câu hỏi"></select>
 <div id="info" aria-live="polite"></div></div></header>
 <main class="w0"><div id="r"></div><footer><div id="off"></div></footer></main></div>
 <script>
 // Bo tim kiem chung cho ca hai bo (khong dung DOM, chay duoc ca trong Node de thu)
-function taoMay(DATA){
+function taoMay(DATA,SYN2){
 const L='ABCDEFGH';
 const TM={'à':'òa','á':'óa','ả':'ỏa','ã':'õa','ạ':'ọa'},TE={'è':'òe','é':'óe','ẻ':'ỏe','ẽ':'õe','ẹ':'ọe'},TY={'ỳ':'ùy','ý':'úy','ỷ':'ủy','ỹ':'ũy','ỵ':'ụy'};
 const low=s=>s.normalize('NFC').toLowerCase().replace(/o([àáảãạ])(?!\p{L})/gu,(m,c)=>TM[c]).replace(/o([èéẻẽẹ])(?!\p{L})/gu,(m,c)=>TE[c]).replace(/u([ỳýỷỹỵ])(?!\p{L})/gu,(m,c)=>TY[c]);
@@ -114,7 +115,7 @@ const SYN=[
 ['cong huong tu','mri'],['cat lop vi tinh','ct scan','ct'],['dai thao duong','tieu duong','dtd'],['ho hap','tho'],['suc khoe','sk'],
 ['ong thong mui da day','sonde da day','ong thong da day','dat sonde'],['dieu duong','dd'],['ung thu','k'],['truyen mau','che pham mau'],
 ['phan ung co hai cua thuoc','phan ung co hai','adr'],['di lac','that lac','lac tre','mat tich'],['huyet khoi','cuc mau dong']
-].map((g,i)=>[...g].sort((a,b)=>b.length-a.length).map(p=>[' '+p+' ','zz'+i]));
+].concat(SYN2||[]).map((g,i)=>[...g].sort((a,b)=>b.length-a.length).map(p=>[' '+p+' ','zz'+i]));
 const STOP=new Set('la gi cua va cho cac nhung nao thi khi co duoc trong voi bao nhieu may the nhu mot o tai theo de bi ve ra vao hay hoac den tu phai can nen su dung nguoi'.split(' '));
 const norm=s=>fold(s).replace(/[<≤]/g,' duoi ').replace(/[>≥]/g,' tren ').replace(/(do|muc) (iii|ii|i)(?![a-z])/g,(m,a,b)=>a+' '+b.length).replace(/(\d),(\d)/g,'$1.$2').replace(/(\d)([a-z])/g,'$1 $2').replace(/[^a-z0-9.%]+/g,' ').replace(/(^|\D)\.|\.(?!\d)/g,'$1 ').replace(/\b0+(\d)/g,'$1').replace(/\s+/g,' ').trim();
 function toks(s){const n=' '+norm(s)+' ',ex=new Set(),by=new Map();
@@ -161,6 +162,26 @@ function tim(s,pool){pool=pool||cards;let R=tim0(s,pool),fx='';if(!R.length||R[0
  const T=toks(fx||s);return{R,fx,ws:new Set(T.w.filter(w=>T.by.has(w)||!STOP.has(w)&&(w.length>1||/\d/.test(w))))}}
 return{cards,tim,norm,L};
 }
+// Gop: may cu (kien thuc + trac nghiem, giu nguyen cach xep hang) va may rieng cho van ban phap quy (DATA.V)
+function taoChung(DATA){
+const A=taoMay(DATA),norm=A.norm;if(!DATA.V)return A;
+const B=taoMay({G:DATA.V.G,K:DATA.V.K,T:{},D:[]},[['ho so benh an','hsba','benh an'],['benh an dien tu','ho so benh an dien tu','hsba dien tu','emr'],['bao hiem xa hoi','bhxh'],['an toan ve sinh lao dong','atvsld'],['kham suc khoe','ksk'],['giay bao tu','bao tu','giay chung tu'],['dai ngay','man tinh'],['nghi viec huong bao hiem xa hoi','nghi om','giay nghi om','om dau'],['bac si','bac sy','bs'],['cap nhat kien thuc y khoa lien tuc','cme','dao tao lien tuc'],['tom tat ho so benh an','tom tat benh an'],['viet tat','chu viet tat'],['giam dinh y khoa','kham giam dinh']]);
+B.cards.forEach(c=>{c.loai='v';c.b='v'+c.c.g});
+const SO=[...new Set(DATA.V.K.map(k=>k.v).filter(Boolean))].map(v=>[v,...v.split('/')]);
+// "dieu 52 tt 32", "tt 13", "dieu 5 thong tu 24/2020": tra thang theo so
+function theoSo(n){const m=n.match(/\bdieu (\d+)\b/),r=n.replace(/\bdieu \d+\b/,' '),vb=SO.filter(([v,a,y])=>new RegExp('\\b'+a+' '+y+'\\b').test(r)||new RegExp('\\b(tt|thong tu|qd|quyet dinh)( so)? '+a+'\\b(?! (19|20)\\d\\d)').test(r)).map(x=>x[0]);
+ if(!m&&!vb.length)return null;const du=r.replace(/\b(tt|thong tu|qd|quyet dinh|so|byt|cua|trong|khoan|nam)\b|\b\d+\b/g,' ').trim();
+ if(du)return null;return c=>(!m||c.c.d==+m[1])&&(!vb.length||vb.includes(c.c.v))}
+function tim(s,pool){pool=pool||[...A.cards,...B.cards];const pa=pool.filter(c=>c.loai!='v'),pb=pool.filter(c=>c.loai=='v'),n=norm(s);
+ const f=pb.length&&theoSo(n),ds=f?pb.filter(f):[];
+ const a=pa.length?A.tim(s,pa):{R:[],fx:'',ws:new Set},b=pb.length?B.tim(s,pb):{R:[],fx:'',ws:new Set};
+ b.R=b.R.map(x=>x[0].c.cu?[x[0],x[1]*.7,x[2]]:x).sort((x,y)=>y[1]-x[1]);
+ if(ds.length)b.R=[...ds.map(c=>[c,1e3,1]),...b.R.filter(x=>!ds.includes(x[0]))];
+ const co=R=>R.length&&R[0][0].qn.includes(' '+n+' '),luat=/\b(thong tu|tt|dieu \d+|luat|quyet dinh|qd|phu luc|van ban|nghi dinh|hsba|ho so benh an|benh an dien tu|benh dai ngay|bao tu|kham suc khoe|giam dinh)\b/.test(n);
+ // van ban len truoc khi: hoi dung so/ten van ban, hoac kien thuc cu khong khop bang
+ const vt=!!b.R.length&&(!a.R.length||!!ds.length||!co(a.R)&&(co(b.R)||luat&&b.R[0][2]>=a.R[0][2]-.05||b.R[0][2]>a.R[0][2]+.25));
+ const x=vt?b:a,y=vt?a:b;return{R:[...x.R,...y.R],fx:x.fx,ws:new Set([...x.ws,...(x.fx?[]:y.ws)]),vt,so:ds.length}}
+return{cards:[...A.cards,...B.cards],tim,norm,L:A.L}}
 
 </script>
 <script>
@@ -186,12 +207,17 @@ async function bat(){
   try{if(!r)throw 0;await thu(r)}catch(e){loi('Link chưa đúng. Hãy sao chép lại toàn bộ link cài đặt rồi dán vào đây.')}}}
 // ---- Man hinh tra cuu
 function chay(DATA){
- const M=taoMay(DATA),L=M.L,C=M.cards;let loai='',lim=20;const EX=['do sau ep tim','lieu adrenalin phan ve','chay goi so may','aidet','vang da kramer','thuoc can han'];
+ const M=taoChung(DATA),VB=DATA.V||{G:[],K:[]},L=M.L,C=M.cards;let loai='',lim=20,moVB=false;const EX=['ghi chép hồ sơ bệnh án','điều 52 tt 32','do sau ep tim','lieu adrenalin phan ve','chay goi so may','aidet','vang da kramer','thuoc can han'];
  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const to=(e,s,ws)=>{if(!ws||!ws.size){e.append(s);return e}const re=/[\p{L}\p{N}₀-₉]+/gu;let m,o=0;while(m=re.exec(s)){const f=M.norm(m[0]);if(!f||!f.split(' ').some(x=>ws.has(x)))continue;e.append(s.slice(o,m.index),el('mark','',m[0]));o=m.index+m[0].length}e.append(s.slice(o));return e};
  const y=(k,s,ws)=>{const p=document.createElement('p');if(k)p.append(el('span','k',k));return to(p,s,ws)};
- function the(c,ws,mo){const d=c.c,e=el('article','c'),m=el('div','m');m.append(el('span','n',c.loai=='k'?'Kiến thức':'Trắc nghiệm'),c.loai=='k'?DATA.G[d.g]:`${d.f} · ${DATA.T[d.f]} · Câu ${d.n}`);e.append(m,to(el('div','q'),d.q,ws));
+ function the(c,ws,mo){const d=c.c,e=el('article','c'),m=el('div','m');m.append(el('span','n',c.loai=='v'?'Văn bản':c.loai=='k'?'Kiến thức':'Trắc nghiệm'),c.loai=='v'?VB.G[d.g]:c.loai=='k'?DATA.G[d.g]:`${d.f} · ${DATA.T[d.f]} · Câu ${d.n}`);e.append(m,to(el('div','q'),d.q,ws));
   const canh=(b,s)=>{const w=el('div','w');if(b)w.append(el('b','',b+' '));w.append(s);e.append(w)};
+  if(c.loai=='v'){if(d.w)canh(d.w.startsWith('ĐÃ')?'⚠ '+d.w.split(/(?<=[.)]) /)[0]:'⚠ Lưu ý',d.w.startsWith('ĐÃ')?d.w.split(/(?<=[.)]) /).slice(1).join(' '):d.w);
+   const dai=d.a.reduce((n,s)=>n+s.length,0)>650,hop=ds=>{const a=el('div','a vb');ds.forEach(s=>a.append(y('',s,ws)));return a};
+   if(!dai)e.append(hop(d.a));else{if(ws&&ws.size&&!moVB){const k=khop(d.a,ws);if(k.length)e.append(el('div','s','Đoạn khớp nhất:'),hop(k))}
+    const D=el('details','o');D.open=!!moVB;D.append(el('summary','',`Xem toàn văn (${d.a.length} đoạn)`),hop(d.a));e.append(D)}
+   e.append(el('div','s',d.s));return e}
   if(c.loai=='k'){const a=el('div','a'+(d.l?' l':''));d.a.forEach(s=>a.append(y('',s,ws)));e.append(a);if(d.w)canh('',d.w);
    if(d.o)khac('Ý khác trong câu (không chọn)',d.o.map(s=>['•',s]),false);e.append(el('div','s',d.s));return e}
   if(c.dup)canh('',`Đề này giống hệt câu ${c.dup.join(', ')} cùng bộ. Nhìn các phương án để chọn đúng câu.`);
@@ -203,26 +229,29 @@ function chay(DATA){
   if(!tat)khac('Các phương án khác',d.o.map((o,i)=>[L[i]+'.',o]).filter(x=>!d.a.includes(x[0][0])),mo||c.dup||d.w||d.r);
   if(d.x)e.append(el('div','s','Ghi chú trong tài liệu: '+d.x));return e;
   function khac(t,ds,open){const D=el('details','o'),u=el('ul');D.open=!!open;D.append(el('summary','',t));ds.forEach(([k,s])=>{const li=el('li');li.append(el('span','k',k));u.append(to(li,s,ws))});D.append(u);e.append(D)}}
+ // cac doan co nhieu tu tim nhat (toi da 2), theo dung thu tu trong van ban
+ function khop(ds,ws){const dm=ds.map(s=>{const n=new Set(M.norm(s).split(' '));let t=0;ws.forEach(w=>{if(n.has(w))t++});return t}),mx=Math.max(...dm);if(!mx)return[];
+  const i=dm.map((t,j)=>[t,j]).filter(x=>x[0]>=Math.max(1,mx*.75)).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,2).map(x=>x[1]).sort((a,b)=>a-b);return i.map(j=>ds[j])}
  // danh muc
  const dem={};C.forEach(c=>dem[c.b]=(dem[c.b]||0)+1);const can=C.filter(c=>c.c.r||c.loai=='t'&&c.c.w),nk=DATA.K.length,nt=DATA.D.length;
- const KB=DATA.G.map((t,i)=>['k'+i,t]),TB=Object.keys(DATA.T).sort().map(k=>['t'+k,k+'. '+DATA.T[k]]);
+ const KB=DATA.G.map((t,i)=>['k'+i,t]),VT=VB.G.map((t,i)=>['v'+i,t]),TB=Object.keys(DATA.T).sort().map(k=>['t'+k,k+'. '+DATA.T[k]]);
  function dsBo(){const s=$('bo'),v=s.value;s.textContent='';const op=(p,k,t)=>{const o=el('option','',t);o.value=k;p.append(o)};
-  op(s,'',loai=='k'?`Mọi chủ đề (${nk} mục)`:loai=='t'?`Cả 39 bộ (${nt} câu)`.replace('39',TB.length):`Mọi chủ đề (${C.length} mục)`);
+  op(s,'',loai=='k'?`Mọi chủ đề (${nk} mục)`:loai=='v'?`Mọi văn bản (${VB.K.length} mục)`:loai=='t'?`Cả 39 bộ (${nt} câu)`.replace('39',TB.length):`Mọi chủ đề (${C.length} mục)`);
   const nh=(t,ds)=>{const g=el('optgroup');g.label=t;ds.forEach(([k,x])=>op(g,k,`${x} (${dem[k]})`));s.append(g)};
-  if(loai!='t')nh('Kiến thức',KB);if(loai!='k'){nh('Trắc nghiệm',TB);op(s,'w',`⚠ Câu đã sửa / cần hỏi lại (${can.length})`)}
+  if(!loai||loai=='v')nh('Văn bản',VT);if(!loai||loai=='k')nh('Kiến thức',KB);if(!loai||loai=='t'){nh('Trắc nghiệm',TB);op(s,'w',`⚠ Câu đã sửa / cần hỏi lại (${can.length})`)}
   s.value=[...s.options].some(o=>o.value==v)?v:''}
  function ve(giu){if(!giu)lim=20;const v=$('q').value.trim(),b=$('bo').value,R=$('r');$('x').hidden=!$('q').value;R.textContent='';R.className=v?'tim':'';
   document.querySelectorAll('#loc button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l==loai));
   if(!v&&!b){$('info').textContent='Tìm được cả khi gõ không dấu';R.append(el('p','hint','Gõ vài từ chính, không cần cả câu. Thử:'));const x=el('div','ex');EX.forEach(t=>{const n=el('button','',t);n.onclick=()=>{$('q').value=t;ve();scrollTo(0,0)};x.append(n)});R.append(x);
    const muc=(t,ds,dv)=>{R.append(el('h2','',t));const u=el('ul','ds');ds.forEach(([k,s,n])=>{const li=el('li'),bt=el('button');bt.append(el('span','',s),el('span','',(n||dem[k])+' '+dv));bt.onclick=()=>{$('bo').value=k;ve();scrollTo(0,0)};li.append(bt);u.append(li)});R.append(u)};
-   if(loai!='t')muc(`Kiến thức (${nk} mục)`,KB,'mục');if(loai!='k')muc(`Trắc nghiệm (${nt} câu)`,[...TB,['w','⚠ Câu đã sửa / cần hỏi lại',can.length]],'câu');return}
-  const pool=b=='w'?can:C.filter(c=>(!b||c.b==b)&&(!loai||c.loai==loai));let ds,ws=null,msg;const m=M.norm(v).match(/^cau (\d{1,2})$/),m2=v.match(/^(\d{1,2})\.(\d{1,2})$/);
-  if(!v){ds=pool;msg=`${ds.length} ${b[0]=='k'?'mục':'câu'}`}
+   if(!loai||loai=='v')muc(`Văn bản pháp quy (${VB.K.length} mục)`,VT,'mục');if(!loai||loai=='k')muc(`Kiến thức (${nk} mục)`,KB,'mục');if(!loai||loai=='t')muc(`Trắc nghiệm (${nt} câu)`,[...TB,['w','⚠ Câu đã sửa / cần hỏi lại',can.length]],'câu');return}
+  const pool=b=='w'?can:C.filter(c=>(!b||c.b==b)&&(!loai||c.loai==loai));let ds,ws=null,msg,so=0;const m=M.norm(v).match(/^cau (\d{1,2})$/),m2=v.match(/^(\d{1,2})\.(\d{1,2})$/);
+  if(!v){ds=pool;msg=`${ds.length} ${b[0]=='k'||b[0]=='v'?'mục':'câu'}`}
   else if(m&&b[0]=='t'){ds=pool.filter(c=>c.c.n==+m[1]);msg=ds.length?`Câu ${m[1]} của bộ này`:`Bộ này không có câu ${m[1]}`}
-  else{const k=M.tim(v,pool);ds=k.R.map(x=>x[0]);ws=k.ws;const a=ds.filter(c=>c.loai=='k').length;
-   msg=!ds.length?'Không thấy. Thử từ khác, gõ ít từ hơn'+(b||loai?', hoặc chọn lại “Tất cả”':''):(k.fx?`Đã tìm theo “${k.fx}”. `:'')+(k.R[0][2]<.5?'Chưa khớp hẳn, đây là các mục gần nhất':!loai&&!b?`${a} kiến thức, ${ds.length-a} trắc nghiệm. Đúng nhất ở trên cùng`:`${ds.length} kết quả. Đúng nhất ở trên cùng`);
+  else{const k=M.tim(v,pool);ds=k.R.map(x=>x[0]);ws=k.ws;so=k.so?1:0;const a=ds.filter(c=>c.loai=='k').length,vb=ds.filter(c=>c.loai=='v').length;if(!loai&&!b&&vb&&!k.vt){const n=el('button','them vbn',`Xem ${vb} kết quả trong văn bản pháp quy`);n.onclick=()=>{loai='v';dsBo();ve();scrollTo(0,0)};R.append(n)}
+   msg=!ds.length?'Không thấy. Thử từ khác, gõ ít từ hơn'+(b||loai?', hoặc chọn lại “Tất cả”':''):(k.fx?`Đã tìm theo “${k.fx}”. `:'')+(k.R[0][2]<.5?'Chưa khớp hẳn, đây là các mục gần nhất':!loai&&!b?`${vb} văn bản, ${a} kiến thức, ${ds.length-a-vb} trắc nghiệm. Đúng nhất ở trên cùng`:`${ds.length} kết quả. Đúng nhất ở trên cùng`);
    if(m2){const j=C.find(c=>c.loai=='t'&&+c.c.f==+m2[1]&&c.c.n==+m2[2]);if(j){ds=[j,...ds.filter(c=>c!=j)];msg=`Bộ ${m2[1]}, câu ${m2[2]}`}}}
-  $('info').textContent=msg;ds.slice(0,lim).forEach((c,i)=>R.append(the(c,ws,!v||i==0)));
+  $('info').textContent=msg;ds.slice(0,lim).forEach((c,i)=>{moVB=i==0&&so==1;R.append(the(c,ws,!v||i==0))});
   if(ds.length>lim){const n=el('button','them',`Hiện thêm (còn ${ds.length-lim})`);n.onclick=()=>{lim+=20;ve(1)};R.append(n)}}
  let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{ve();scrollTo(0,0)},60)};$('q').onkeydown=e=>{if(e.key=='Enter'){clearTimeout(tm);ve();$('q').blur()}};$('q').onfocus=()=>$('q').select();
  $('x').onclick=()=>{$('q').value='';ve();$('q').focus()};
